@@ -17,6 +17,7 @@ const DEFAULT_META_NAME: &str = "release.json";
 const DEFAULT_VERSION_NAME: &str = "version.json";
 const DEFAULT_DESKTOP_VERSION_NAME: &str = "desktop-version.json";
 const DEFAULT_MACOS_TAR_NAME: &str = "zephyr-macos-arm64.tar.gz";
+const DEFAULT_MACOS_X64_TAR_NAME: &str = "zephyr-macos-x64.tar.gz";
 const DEFAULT_WINDOWS_EXE_NAME: &str = "zephyr-windows-x64.exe";
 const DEFAULT_LINUX_BIN_NAME: &str = "zephyr-linux-x64";
 
@@ -536,9 +537,12 @@ pub fn render_landing_html(meta: &ReleaseMeta, short_url: &str) -> String {
 
     <section class="card">
       <h2 class="section-title">桌面版下载（macOS / Windows / Linux）</h2>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
         <a href="/zephyr/download/zephyr-macos-arm64.tar.gz" download="zephyr-macos-arm64.tar.gz" style="display:block;text-align:center;padding:12px 10px;border-radius:14px;text-decoration:none;background:#F0F9FF;border:1px solid rgba(14,165,233,0.28);color:#0B192C;font-weight:700;font-size:14px;">
-          macOS (Apple Silicon)<br /><span style="font-size:12px;font-weight:500;color:#475569;">.tar.gz 压缩包</span>
+          macOS (Apple Silicon)<br /><span style="font-size:12px;font-weight:500;color:#475569;">M1–M4 · .tar.gz 压缩包</span>
+        </a>
+        <a href="/zephyr/download/zephyr-macos-x64.tar.gz" download="zephyr-macos-x64.tar.gz" style="display:block;text-align:center;padding:12px 10px;border-radius:14px;text-decoration:none;background:#EFF6FF;border:1px solid rgba(59,130,246,0.28);color:#0B192C;font-weight:700;font-size:14px;">
+          macOS (Intel x64)<br /><span style="font-size:12px;font-weight:500;color:#475569;">macOS 12+ · .tar.gz 压缩包</span>
         </a>
         <a href="/zephyr/download/zephyr-windows-x64.exe" download="Zephyr-windows-x64.exe" style="display:block;text-align:center;padding:12px 10px;border-radius:14px;text-decoration:none;background:#F0FDFA;border:1px solid rgba(20,184,166,0.28);color:#0B192C;font-weight:700;font-size:14px;">
           Windows (64位)<br /><span style="font-size:12px;font-weight:500;color:#475569;">.exe 免安装直运行</span>
@@ -701,13 +705,24 @@ pub async fn zephyr_apk_download_handler(req: Request) -> Response {
     .await
 }
 
-/// GET / HEAD /zephyr/download/zephyr-macos-arm64.tar.gz — 流式下载 macOS 桌面端
+/// GET / HEAD /zephyr/download/zephyr-macos-arm64.tar.gz — 流式下载 macOS Apple Silicon 桌面端
 pub async fn zephyr_macos_download_handler(req: Request) -> Response {
     stream_dist_file(
         req,
         DEFAULT_MACOS_TAR_NAME,
         "application/gzip",
         "attachment; filename=\"zephyr-macos-arm64.tar.gz\"",
+    )
+    .await
+}
+
+/// GET / HEAD /zephyr/download/zephyr-macos-x64.tar.gz — 流式下载 macOS Intel x64 桌面端
+pub async fn zephyr_macos_x64_download_handler(req: Request) -> Response {
+    stream_dist_file(
+        req,
+        DEFAULT_MACOS_X64_TAR_NAME,
+        "application/gzip",
+        "attachment; filename=\"zephyr-macos-x64.tar.gz\"",
     )
     .await
 }

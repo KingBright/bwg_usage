@@ -1663,6 +1663,10 @@ async fn run_server() {
             get(landing::zephyr_macos_download_handler),
         )
         .route(
+            "/zephyr/download/zephyr-macos-x64.tar.gz",
+            get(landing::zephyr_macos_x64_download_handler),
+        )
+        .route(
             "/zephyr/download/zephyr-windows-x64.exe",
             get(landing::zephyr_windows_download_handler),
         )
